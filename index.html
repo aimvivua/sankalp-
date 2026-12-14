@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sankalp</title>
+<meta name="claude:search" content="An anti-procrastination day planner for students preparing for competitive exams. Plan the morning with energy check, three key tasks, if-then plans and WOOP goal setting, run focus timers with a distraction parking lot, get help from an SOS screen that diagnoses why you are stuck, and close the day with an evening shutdown. Peacock teal and saffron mobile app, like a habit coach or Pomodoro planner.">
+<meta name="description" content="Sankalp: anti-procrastination day planner for exam aspirants. Created by Raahi.">
+<meta name="theme-color" content="#0e5a66">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1517);--ink:light-dark(#13282b,#e6f1f2);--mut:light-dark(#566c70,#9db3b6);--line:light-dark(#dce8e9,#20363a);--card:light-dark(#f5fafa,#10201f);--band:light-dark(#0e5a66,#0a3a42);--acc:#ff9933;--acc-ink:#2a1400;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto}
+header{background:var(--band);color:var(--on);padding:calc(14px + env(safe-area-inset-top)) 16px 22px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:clamp(30px,7vw,40px);font-weight:800;line-height:1.05;margin:0}
+.meta{font-size:14px;opacity:.85;margin:2px 0 0}
+.pbtn{min-height:44px;border:1px solid rgb(255 255 255/.35);background:transparent;color:var(--on);border-radius:22px;padding:0 14px;cursor:pointer;font-size:14px}
+.note{margin:16px 0 0;font-size:clamp(18px,4.4vw,22px);line-height:1.35;font-weight:600}
+.notefoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;opacity:.85;flex-wrap:wrap}
+.notefoot button{background:transparent;border:0;color:var(--acc);font-weight:600;cursor:pointer;min-height:40px;padding:0}
+.count{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:8px;padding:0 8px;font-weight:800;font-size:14px;margin-top:10px}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h3{font-size:18px;margin:0 0 10px;font-weight:800;line-height:1.25}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--band);color:var(--on);font-size:14px;margin-right:8px;vertical-align:1px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:10px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{min-height:48px;border:0;border-radius:12px;padding:6px 16px;line-height:1.2;font-weight:800;cursor:pointer;background:var(--band);color:var(--on);font-size:16px}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.full{width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1 1 140px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{min-height:42px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:21px;padding:0 14px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);color:var(--on);border-color:var(--band)}
+.sub{margin:12px 0 6px;font-size:15px}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 10px}
+.tip{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.mit{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.mit:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.frog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-height:40px;margin:0}
+.frog input,.ck input{width:22px;height:22px;min-height:0;accent-color:var(--band);flex:none}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--ink);font-size:16px;margin:0;border-top:1px solid var(--line);cursor:pointer}
+.ck:first-child{border-top:0}
+.ck input{margin-top:3px}
+.ck small{display:block;color:var(--mut);font-size:13px}
+.done{text-decoration:line-through;opacity:.6}
+.badge{font-size:12px;background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:0 6px;margin-left:6px;font-weight:800;white-space:nowrap}
+.woopv{display:grid;gap:6px;font-size:15px}
+.woopv b{color:var(--band)}
+:root[data-theme=dark] .woopv b{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .woopv b{color:var(--acc)}}
+.ring{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:8px auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--band);stroke-linecap:round}
+.ring.brk .fg{stroke:var(--acc)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:clamp(44px,12vw,60px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.ring span{font-size:14px;color:var(--mut);max-width:180px;margin:6px auto 0}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.list li:first-child{border-top:0}
+.x{width:44px;height:44px;border:0;background:transparent;color:var(--mut);font-size:22px;cursor:pointer;border-radius:10px;flex:none}
+.sosg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.sosb{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:64px}
+.sosb b{display:block;font-size:16px}
+.sosb span{font-size:13px;color:var(--mut)}
+.sosb[aria-pressed=true]{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.fixes{margin:8px 0 12px;padding-left:20px}
+.fixes li{margin:6px 0}
+.why{font-size:14px;color:var(--mut)}
+.breathe{display:grid;place-items:center;gap:10px;padding:10px 0}
+.orb{width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--band) 75%,var(--bg));transform:scale(.6);transition:transform 4s linear}
+.orb.big{transform:scale(1)}
+.bt{font-size:22px;font-weight:800;min-height:1.4em}
+.crisis{border:2px solid var(--acc);border-radius:14px;padding:14px;font-size:15px}
+.crisis b{font-size:18px}
+.crisis a{color:inherit;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:clamp(28px,7vw,38px);line-height:1.05;font-weight:800}
+.tile span{font-size:13px;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.bar{display:grid;justify-items:center;gap:4px}
+.bar small{font-size:12px;min-height:1.3em}
+.trk{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.trk i{display:block;width:100%;max-width:38px;background:var(--band);border-radius:7px 7px 3px 3px;min-height:3px}
+.bar em{font-style:normal;font-size:13px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.hb div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.hb div i{display:block;height:100%;background:var(--acc)}
+.lib{border-left:4px solid var(--band);padding:4px 0 4px 14px;margin:0 0 16px}
+.lib h4{margin:0;font-size:17px;line-height:1.3}
+.lib .who{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.lib p{margin:0 0 4px}
+.lib .use{font-size:14px;color:var(--mut)}
+.quote{font-size:19px;line-height:1.45;font-weight:600;margin:0}
+.quote+small{color:var(--mut);display:block;margin:4px 0 14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom);z-index:4}
+nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav a{display:grid;place-items:center;min-height:58px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;gap:2px;padding-top:6px}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current=page]{color:var(--band)}
+:root[data-theme=dark] nav a[aria-current=page]{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{color:var(--acc)}}
+nav a.sos{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:none;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:6;box-shadow:0 6px 24px rgb(0 0 0/.25)}
+#toast.on{display:flex}
+#toast button{min-height:40px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:0 14px;font-weight:800;cursor:pointer}
+footer{color:var(--mut);font-size:14px;text-align:center;margin-top:20px}
+footer b{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hd"><div><p class="brand">Sankalp</p><p class="meta" id="hdate">Subah ka plan, din bhar ka saath</p></div><button class="pbtn" id="pbtn" type="button">Profile</button></div>
+<p class="note" id="note">Tumhe pata hai kya karna hai. Mushkil jaanne mein nahi, shuru karne mein hai. Bas pehle do minute.</p>
+<div class="notefoot"><span id="notesrc">Aaj ke liye</span><button type="button" id="nextnote">Aur ek</button></div>
+<span class="count" id="count" hidden></span>
+</div></header>
+<main><div class="wrap" id="view"></div>
+<footer><p>Sankalp offline bhi chalta hai. Data sirf tumhare phone mein rehta hai.</p><p><b>Created by Raahi</b></p></footer>
+</main>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#aaj" data-t="aaj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Subah</a>
+<a href="#focus" data-t="focus"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Focus</a>
+<a href="#sos" data-t="sos" class="sos"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>SOS</a>
+<a href="#shaam" data-t="shaam"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Shaam</a>
+<a href="#hisaab" data-t="hisaab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Hisaab</a>
+<a href="#gyaan" data-t="gyaan"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16"/></svg>Gyaan</a>
+</div></nav>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+
+<script>{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const K='sankalp-v1',TK='sankalp-timer';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>ymd(new Date());
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(r?h+'h '+r+'m':h+'h'):r+'m'};
+const WD=['Ravi','Som','Mangal','Budh','Guru','Shukra','Shani'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dayNum=()=>Math.floor(new Date(today()+'T00:00:00').getTime()/864e5);
+
+/* ---------- profile options ---------- */
+const OPT={
+ age:[['16-20','16 se 20'],['21-25','21 se 25'],['26-30','26 se 30'],['30+','30 se upar']],
+ role:[['school','School student'],['college','College student'],['dropper','Full-time aspirant / dropper'],['working','Naukri ke saath taiyari'],['doctor','Doctor, duty ke saath']],
+ place:[['home','Ghar pe, chhota shehar ya gaon'],['coaching','Hostel/PG, coaching wale shehar mein'],['metro','Bade shehar mein, ghar pe']],
+ money:[['tight','Paise ka dabaav hai'],['okay','Theek-thaak hai']],
+ exam:[['medpg','NEET PG / INI-CET'],['ug','JEE / NEET UG'],['upsc','UPSC / State PCS'],['govt','SSC / Bank / Railway'],['other','Koi aur exam']],
+ lang:[['hl','Hinglish'],['en','English'],['hi','हिंदी']],
+ mode:[['woop','WOOP: sapna + rukawat + plan'],['aff','Affirmation + ek kaam']]
+};
+const DIST=[['phone','Baar baar phone uthana'],['reels','Reels / Shorts'],['yt','YouTube rabbit hole'],['ott','Games / OTT'],['chat','Dosto se chat'],['home','Ghar ka shor ya kaam'],['sleep','Neend / thakaan'],['think','Result ki overthinking'],['comp','Dusron se tulna'],['night','Der raat tak jaagna'],['start','Shuru hi na kar paana']];
+const IFS={
+ phone:['haath phone ki taraf jaaye','phone dusre kamre mein rakh ke ek sawal hal karunga'],
+ reels:['reels kholne ka mann kare','10 minute ka timer lagaunga aur tab tak padhunga, phir sochunga'],
+ yt:['ek video ke baad doosri chalne lage','autoplay band karke jo dekha uske 3 point likhunga'],
+ ott:['episode ya game ka mann kare','use aaj ke kaam poore hone ka inaam bana dunga, pehle nahi'],
+ chat:['dosto ka message aaye','focus block khatam hone tak jawab nahi dunga'],
+ home:['koi beech mein bulaye','pyaar se kahunga 25 minute baad aata hoon'],
+ sleep:['lunch ke baad neend aaye','alarm laga ke 15-20 minute ki nap lunga, usse zyada nahi'],
+ think:['result ya rank ka darr aaye','use parking list mein likh ke agla MCQ karunga'],
+ comp:['kisi aur ki progress dekh ke dil baithe','apne kal se aaj ki tulna karunga'],
+ night:['raat ke 11 baj jaayein','phone charging pe bistar se door rakh dunga'],
+ start:['subah mann na kare','sirf kitaab khol ke 2 minute padhunga']
+};
+
+/* ---------- relatable notes, by profile ---------- */
+const NOTES=[
+ {t:'all',hl:'Tumhe lagta hai tum dusron se zyada sochte ho. Shayad isi wajah se kaam shuru karna bhaari lagta hai, aalas ki wajah se nahi.',en:'You probably think more than most people around you. That is often why starting feels heavy, not laziness.',hi:'तुम्हें लगता है कि तुम बाकियों से ज़्यादा सोचते हो। शायद इसी वजह से शुरुआत भारी लगती है, आलस की वजह से नहीं।'},
+ {t:'all',hl:'Tumhare andar kaafi kuch hai jo abhi duniya ne dekha nahi. Use bahar aane ke liye aaj ka ek achha ghanta chahiye, poora saal nahi.',en:'There is more in you than people have seen so far. It needs one good hour today, not a perfect year.',hi:'तुम्हारे अंदर बहुत कुछ है जो अभी दुनिया ने नहीं देखा। उसे बाहर आने के लिए आज का एक अच्छा घंटा चाहिए, पूरा साल नहीं।'},
+ {t:'all',hl:'Kabhi tum bahut disciplined hote ho, kabhi bilkul nahi. Ye sabke saath hota hai. Ginti un dino ki hoti hai jab tum wapas aate ho.',en:'Some days you are very disciplined, some days not at all. Everyone swings. What counts is how fast you come back.',hi:'कभी तुम बहुत अनुशासित रहते हो, कभी बिल्कुल नहीं। ऐसा सबके साथ होता है। गिनती उन दिनों की होती है जब तुम वापस लौटते हो।'},
+ {t:'all',hl:'Kal jo chhoota, uska bojh aaj ke kaam pe mat daalo. Maaf karo, aur agla chhota kadam lo.',en:'Do not load yesterday’s misses onto today. Forgive it and take the next small step.',hi:'कल जो छूटा, उसका बोझ आज के काम पर मत डालो। माफ़ करो और अगला छोटा कदम लो।'},
+ {t:'all',hl:'Tum bahar se jitne shaant dikhte ho, andar utna shor hota hai. Isliye aaj ka plan chhota aur saaf rakho.',en:'You look calmer outside than you feel inside. So keep today’s plan small and clear.',hi:'तुम बाहर से जितने शांत दिखते हो, अंदर उतना शोर होता है। इसलिए आज की योजना छोटी और साफ़ रखो।'},
+ {t:'all',hl:'Tumhe pata hai kya karna hai. Mushkil jaanne mein nahi, shuru karne mein hai. Bas pehle do minute.',en:'You already know what to do. The hard part is starting. Just the first two minutes.',hi:'तुम्हें पता है क्या करना है। मुश्किल जानने में नहीं, शुरू करने में है। बस पहले दो मिनट।'},
+ {t:'role:school',hl:'School, tuition aur self-study mein tumhara din bat jaata hai. Thakaan asli hai, isliye chhote blocks tumhare liye sahi hain.',en:'School, tuition and self-study split your day into pieces. The tiredness is real, so short blocks suit you.',hi:'स्कूल, ट्यूशन और सेल्फ़-स्टडी में तुम्हारा दिन बँट जाता है। थकान असली है, इसलिए छोटे ब्लॉक तुम्हारे लिए सही हैं।'},
+ {t:'role:dropper',hl:'Ek saal aur maangna aasaan nahi tha. Har din ka hisaab dene ka dabaav tum akele mehsoos karte ho, par tum akele nahi ho.',en:'Asking for one more year was not easy. You feel the pressure of answering for every day, but you are not the only one.',hi:'एक साल और माँगना आसान नहीं था। हर दिन का हिसाब देने का दबाव तुम अकेले महसूस करते हो, पर तुम अकेले नहीं हो।'},
+ {t:'role:dropper',hl:'Jab sab dost aage badhte dikhte hain, lagta hai tum ruk gaye ho. Tum ruke nahi ho, tum ek alag raaste pe ho.',en:'When friends seem to move ahead, it feels like you have stopped. You have not. You are on a different road.',hi:'जब सब दोस्त आगे बढ़ते दिखते हैं, लगता है तुम रुक गए हो। तुम रुके नहीं हो, तुम एक अलग राह पर हो।'},
+ {t:'role:college',hl:'College ki class, assignments aur taiyari ek saath chal rahi hai. Tumhe sab kuch nahi pakadna, bas aaj ka ek zaroori kaam.',en:'Classes, assignments and prep are all running at once. You do not need to hold everything, just today’s one important task.',hi:'कॉलेज की क्लास, असाइनमेंट और तैयारी एक साथ चल रही है। तुम्हें सब कुछ नहीं पकड़ना, बस आज का एक ज़रूरी काम।'},
+ {t:'role:working',hl:'Naukri ke baad padhna matlab thake dimaag se ladna. Subah ka ek ghanta tumhare liye shaam ke teen ghante se zyada keemti hai.',en:'Studying after work means fighting a tired brain. One morning hour may be worth more to you than three evening ones.',hi:'नौकरी के बाद पढ़ना यानी थके दिमाग़ से लड़ना। सुबह का एक घंटा तुम्हारे लिए शाम के तीन घंटों से ज़्यादा क़ीमती है।'},
+ {t:'role:doctor',hl:'Duty, emergency aur phir padhai. Tum dusron ka khayal rakhte rakhte apna bhool jaate ho. Aaj ka plan duty ke hisaab se chhota rakho.',en:'Duty, emergencies, then studies. You look after everyone and forget yourself. Size today’s plan around your duty.',hi:'ड्यूटी, इमरजेंसी और फिर पढ़ाई। तुम दूसरों का ख़याल रखते-रखते अपना भूल जाते हो। आज की योजना ड्यूटी के हिसाब से छोटी रखो।'},
+ {t:'place:home',hl:'Ghar pe padhna sasta hai par aasaan nahi. Sab dekhte hain, aur kisi na kisi ko lagta hai tum bas baithe ho.',en:'Studying at home is cheaper but not easier. Everyone watches, and someone always thinks you are just sitting around.',hi:'घर पर पढ़ना सस्ता है, पर आसान नहीं। सब देखते हैं, और किसी न किसी को लगता है कि तुम बस बैठे हो।'},
+ {t:'place:coaching',hl:'PG ka chhota kamra, ghar ki yaad aur raat ka sannata. Akelapan kabhi kabhi padhai se zyada thaka deta hai. Aaj kisi apne ko ek call kar lena.',en:'A small rented room, missing home, quiet nights. Loneliness can tire you more than studying. Call someone you love today.',hi:'पीजी का छोटा कमरा, घर की याद और रात का सन्नाटा। अकेलापन कभी-कभी पढ़ाई से ज़्यादा थका देता है। आज किसी अपने को एक कॉल कर लेना।'},
+ {t:'place:metro',hl:'Bade shehar mein sab kuch tez hai, dhyan bhatkane wali cheezein bhi. Tumhari sabse badi taaqat ek shaant kona hai.',en:'Everything in a big city moves fast, distractions included. Your biggest advantage is one quiet corner.',hi:'बड़े शहर में सब कुछ तेज़ है, ध्यान भटकाने वाली चीज़ें भी। तुम्हारी सबसे बड़ी ताक़त एक शांत कोना है।'},
+ {t:'money:tight',hl:'Ghar walon ne jo kharch kiya hai, uska ehsaas tumhe roz hota hai. Wo bojh nahi, tumhara kyun hai. Use bas aaj ke kaam tak le jao.',en:'You feel what your family has spent on this every day. That is not a burden, it is your why. Point it at today’s task.',hi:'घरवालों ने जो ख़र्च किया है, उसका एहसास तुम्हें रोज़ होता है। वो बोझ नहीं, तुम्हारा ‘क्यों’ है। उसे बस आज के काम तक ले जाओ।'},
+ {t:'money:okay',hl:'Tumhare paas saadhan hain, isliye kabhi kabhi jaldi ka dabaav nahi lagta. Deadline khud banao, warna kal hamesha khaali rahega.',en:'You have resources, so urgency sometimes does not bite. Make your own deadlines, or tomorrow stays free forever.',hi:'तुम्हारे पास साधन हैं, इसलिए कभी-कभी जल्दी का दबाव नहीं लगता। डेडलाइन ख़ुद बनाओ, वरना कल हमेशा ख़ाली रहेगा।'},
+ {t:'age:16-20',hl:'Is umar mein har cheez bahut badi lagti hai, ek test ka result bhi. Ye ek pariksha hai, poori zindagi nahi.',en:'At this age everything feels huge, even one test score. This is one exam, not your whole life.',hi:'इस उम्र में हर चीज़ बहुत बड़ी लगती है, एक टेस्ट का रिज़ल्ट भी। ये एक परीक्षा है, पूरी ज़िंदगी नहीं।'},
+ {t:'age:21-25',hl:'Log poochhte hain kab tak, aur tum bhi khud se. Jawab dene ki zaroorat nahi, bas aaj ka hisaab dena hai, khud ko.',en:'People ask how long, and so do you. You do not owe an answer, only today’s account, to yourself.',hi:'लोग पूछते हैं कब तक, और तुम भी ख़ुद से। जवाब देने की ज़रूरत नहीं, बस आज का हिसाब देना है, ख़ुद को।'},
+ {t:'age:26-30',hl:'Saath ke log settle hote dikhte hain aur tum abhi bhi taiyari mein ho. Der se pahunchne wale bhi pahunchte hain.',en:'Your peers seem settled while you are still preparing. People who arrive late still arrive.',hi:'साथ के लोग सेटल होते दिखते हैं और तुम अभी भी तैयारी में हो। देर से पहुँचने वाले भी पहुँचते हैं।'},
+ {t:'age:30+',hl:'Zimmedaariyan badh gayi hain aur samay kam hai. Par tumhare paas wo dhairya hai jo bees ki umar mein nahi tha.',en:'More responsibilities, less time. But you have a patience you did not have at twenty.',hi:'ज़िम्मेदारियाँ बढ़ गई हैं और समय कम है। पर तुम्हारे पास वो धैर्य है जो बीस की उम्र में नहीं था।'},
+ {t:'exam:medpg',hl:'Itna bada syllabus dekh ke ghabrana normal hai. Aaj ek topic aur uske PYQ, bas. Ek ek eent se imaarat banti hai.',en:'Panicking at the size of the syllabus is normal. One topic and its PYQs today, that is all. Buildings go up brick by brick.',hi:'इतना बड़ा सिलेबस देखकर घबराना स्वाभाविक है। आज एक टॉपिक और उसके PYQ, बस। एक-एक ईंट से इमारत बनती है।'},
+ {t:'exam:upsc',hl:'UPSC lambi daud hai. Jo roz thoda chalta hai, wo us se aage nikal jaata hai jo kabhi kabhi bhaagta hai.',en:'UPSC is a long run. The one who walks a little every day overtakes the one who sprints now and then.',hi:'UPSC लंबी दौड़ है। जो रोज़ थोड़ा चलता है, वो उससे आगे निकल जाता है जो कभी-कभी दौड़ता है।'},
+ {t:'exam:ug',hl:'Mock test ka ek bura score tumhari kaabiliyat ka faisla nahi hai. Wo bas batata hai ki kal kya padhna hai.',en:'One bad mock score is not a verdict on your ability. It only tells you what to study tomorrow.',hi:'मॉक टेस्ट का एक ख़राब स्कोर तुम्हारी क़ाबिलियत का फ़ैसला नहीं है। वो बस बताता है कि कल क्या पढ़ना है।'},
+ {t:'exam:govt',hl:'Seatein kam hain aur bheed zyada, ye darr roz aata hai. Bheed se nahi, apne kal ke score se muqabla karo.',en:'Few seats, huge crowds. That fear visits daily. Compete with your own yesterday, not the crowd.',hi:'सीटें कम हैं और भीड़ ज़्यादा, ये डर रोज़ आता है। भीड़ से नहीं, अपने कल के स्कोर से मुक़ाबला करो।'}
+];
+const AFF=[
+ {hl:'Main aaj perfect nahi, poora karunga.',en:'Today I aim for done, not perfect.',hi:'मैं आज परफ़ेक्ट नहीं, पूरा करूँगा।'},
+ {hl:'Mehnat mere haath mein hai, result nahi. Main mehnat pe dhyan dunga.',en:'Effort is in my hands, the result is not. I will focus on effort.',hi:'मेहनत मेरे हाथ में है, परिणाम नहीं। मैं मेहनत पर ध्यान दूँगा।'},
+ {hl:'Main bas pehle do minute shuru karunga. Baaki apne aap hoga.',en:'I will just start the first two minutes. The rest will follow.',hi:'मैं बस पहले दो मिनट शुरू करूँगा। बाकी अपने आप होगा।'},
+ {hl:'Galti hogi to main usse seekh ke aage badhunga.',en:'If I slip, I will learn from it and keep going.',hi:'ग़लती होगी तो मैं उससे सीखकर आगे बढ़ूँगा।'},
+ {hl:'Mujhe aaj sirf kal wale khud se behtar hona hai.',en:'Today I only need to beat yesterday’s me.',hi:'मुझे आज सिर्फ़ कल वाले ख़ुद से बेहतर होना है।'},
+ {hl:'Mera dhyan wahi hai jahan main use rakhta hoon. Abhi wo is page pe hai.',en:'My attention goes where I put it. Right now it is on this page.',hi:'मेरा ध्यान वहीं है जहाँ मैं उसे रखता हूँ। अभी वो इस पन्ने पर है।'},
+ {hl:'Main thaka hoon, phir bhi ek chhota kadam le sakta hoon.',en:'I am tired, and I can still take one small step.',hi:'मैं थका हूँ, फिर भी एक छोटा कदम ले सकता हूँ।'},
+ {hl:'Aaj ka har sawal exam ke din ka ek sawal kam darawna banata hai.',en:'Every question I solve today makes one exam-day question less scary.',hi:'आज का हर सवाल परीक्षा के दिन का एक सवाल कम डरावना बनाता है।'}
+];
+const QUOTES=[
+ ['Kaal kare so aaj kar, aaj kare so ab. Pal mein pralay hoyegi, bahuri karega kab.','Kabir'],
+ ['Dheere dheere re mana, dheere sab kuch hoye. Maali seenche sau ghada, ritu aaye phal hoye.','Kabir'],
+ ['Tumhara adhikaar sirf karm par hai, uske phal par kabhi nahi.','Bhagavad Gita 2.47 (bhaav-anuvaad)'],
+ ['Apne aap ko khud upar uthao. Man hi apna dost hai, aur man hi apna dushman.','Bhagavad Gita 6.5 (bhaav-anuvaad)'],
+ ['Arise, awake, and stop not till the goal is reached.','Swami Vivekananda'],
+ ['Jin khoja tin paaiyan, gahre paani paith.','Kabir']
+];
+
+/* ---------- SOS: why am I stuck ---------- */
+const SOS=[
+ {k:'E',b:'"Mujhse nahi hoga"',s:'Khud pe bharosa kam lag raha hai',why:'Piers Steel ki research: jab safalta ki ummeed (expectancy) kam hoti hai, kaam taalne ka mann sabse zyada karta hai.',fix:['Kaam ko itna chhota karo ki asambhav lage hi na: ek page, ek topic, 10 MCQ.','Pichhle hafte ki ek jeet yaad karo ya Hisaab mein dekho. Tum pehle bhi kar chuke ho.','Sabse aasaan sawal se shuru karo. Pehli jeet dimaag ko garam karti hai.','Khud se kaho: "abhi tak nahi aata", "nahi aata" nahi (Carol Dweck ka growth mindset).']},
+ {k:'V',b:'Bahut boring lag raha',s:'Kaam bekaar ya bhaari lag raha hai',why:'Steel ke equation mein value kam ho to motivation girta hai. Katy Milkman ki research: pasand ki cheez ko kaam se jod do (temptation bundling).',fix:['Pasandida chai ya music sirf padhai ke time pe. Kaam ke saath inaam jodo.','Format badlo: zor se padhao jaise class le rahe ho, ya flashcards banao.','Is topic ko apne lakshya se jodo: ye exam mein kitne sawal laata hai?','Khud se race: 25 minute mein kitne MCQ? Pichhla record todo.']},
+ {k:'I',b:'Phone khinch raha hai',s:'Reels, chat, notification',why:'Steel ke hisaab se impulsiveness procrastination ka sabse bada predictor hai. Will-power se zyada kaam aata hai mahaul badalna (James Clear, Atomic Habits).',fix:['Phone dusre kamre mein, ya kam se kam haath ki pahunch se door.','Focus block ke dauraan notifications band, grayscale on.','10 minute ka niyam: mann kare to 10 minute rukna hai, phir decide karna.','Urge ek lehar jaisi hoti hai, 1-2 minute mein utar jaati hai. Saans lo aur dekho.']},
+ {k:'D',b:'Exam abhi door hai',s:'Kal se pakka shuru karunga',why:'Steel: inaam jitna door, motivation utna kam. Door ki deadline ko paas laana padta hai.',fix:['Bade lakshya ko aaj ke target mein todo: aaj ka hisaab, saal ka nahi.','Exam ki tareekh Profile mein daalo. Ulti ginti din ko asli banati hai.','Kabir yaad karo: kaal kare so aaj kar.','Kisi dost ke saath aaj shaam tak ka chhota vaada karo.']},
+ {k:'F',b:'Darr, tension, ghabrahat',s:'Mann bhaari hai, overwhelm',why:'Sirois aur Pychyl ki research: procrastination aksar kaam se nahi, us kaam se judi bechaini se bachne ka tareeka hota hai (short-term mood repair).',fix:['Neeche saans wala exercise karo, sirf 1 minute.','Feeling ko naam do: "mujhe darr lag raha hai ki..." Naam dene se uski pakad dheeli padti hai.','Sirf pehla 2-minute ka kadam lo. Bechaini aksar shuru karte hi kam hoti hai.','Khud se waise baat karo jaise apne chhote bhai-behen se karte.']},
+ {k:'G',b:'Kal ka guilt',s:'Kal kuch nahi kiya, ab kya fayda',why:'Wohl, Pychyl aur Bennett (2010): jin students ne pichhli baar ki taal-matol ke liye khud ko maaf kiya, unhone agli baar kam taala. Guilt kaam ko aur darawna banata hai.',fix:['Zor se ya likh ke: "Kal maine taala. Ye hua. Main khud ko maaf karta hoon."','Ek seekh nikaalo: kal kya rok raha tha? Aaj uske liye ek agar-to plan banao.','Aaj ka din naya hai. Sirf agla 25 minute ginta hai.']},
+ {k:'T',b:'Neend ya thakaan',s:'Aankhein band ho rahi hain',why:'Thake dimaag pe zor lagana aksar kaam nahi karta. Chhoti nap aur halki movement dhyan wapas laate hain.',fix:['15-20 minute ki nap, alarm ke saath. Usse zyada nahi.','Paani piyo, 5 minute dhoop ya hawa mein chalo.','Bhaari topic ki jagah halka kaam lo: revision, flashcards, PYQ dekhna.','Aaj raat ka sone ka time pakka karo. Neend mein hi padha hua yaad banta hai.']},
+ {k:'H',b:'Log disturb karte hain',s:'Ghar ka shor, mehmaan, kaam',why:'Bahar ki rukawat ke liye pehle se socha hua agar-to plan sabse achha kaam karta hai (Gollwitzer).',fix:['Ghar walon ko apne focus ke ghante bata do. Darwaze pe chhota sa note.','Library, terrace ya subah jaldi ka time, jab sab so rahe hon.','Jawab pehle se tay: "25 minute mein aata hoon."','Earplugs ya bina lyrics ka halka music.']}
+];
+
+/* ---------- library ---------- */
+const LIB=[
+ ['Agar-to plan (Implementation intentions)','Peter Gollwitzer aur Paschal Sheeran, 2006 meta-analysis','Sirf irada kaafi nahi hota. "Agar X hua, to main Y karunga" jaisa plan dimaag mein trigger bana deta hai. 94 alag tests ke analysis mein iska asar medium se bada paaya gaya.','Subah ke step 3 mein'],
+ ['WOOP: sahi tareeke ka manifestation','Gabriele Oettingen, Rethinking Positive Thinking','Sirf achhe sapne dekhne se dimaag ko lagta hai kaam ho gaya, aur mehnat ghat jaati hai. Sapne ke saath andar ki rukawat aur uska plan sochna (Wish, Outcome, Obstacle, Plan) asli kadam uthwata hai.','Subah ke step 4 mein'],
+ ['Khud ko maaf karna','Wohl, Pychyl aur Bennett, 2010','Jin students ne pehle exam ki taal-matol ke liye khud ko maaf kiya, unhone agle exam se pehle kam taala. Guilt bechaini badhata hai, aur bechaini se bachne ke liye hum aur taalte hain.','Shaam ke review mein aur SOS mein'],
+ ['Procrastination equation','Piers Steel, The Procrastination Equation','Motivation badhta hai jab safalta ki ummeed aur kaam ki value zyada ho, aur ghatta hai jab inaam door ho aur hum jaldi bhatakte hon. Har wajah ka ilaaj alag hai.','SOS screen isi pe bani hai'],
+ ['Taalna matlab mood repair','Fuschia Sirois aur Timothy Pychyl, 2013','Hum kaam isliye nahi taalte ki aalsi hain, balki isliye ki kaam se judi bechaini se thodi der bachna chahte hain. Ilaaj time management se zyada feeling ko sambhalna hai.','SOS mein "Darr, tension"'],
+ ['Eat that frog','Brian Tracy','Din ka sabse bhaari aur zaroori kaam sabse pehle karo. Uske baad baaki din halka lagta hai.','Subah ke step 2 mein frog chuno'],
+ ['Do minute ka niyam aur mahaul','James Clear, Atomic Habits','Nayi aadat ko itna chhota karo ki 2 minute mein shuru ho jaaye. Aur buri aadat ko mushkil banao: jo cheez dikhti nahi, wo kam khinchti hai.','Focus ka 2 min starter'],
+ ['Tiny Habits','BJ Fogg, Stanford','Nayi aadat ko kisi purani aadat ke baad jodo ("chai ke baad kitaab kholunga") aur chhoti si jeet pe khud ko shabaashi do.','Subah ka pehla 2-minute kadam'],
+ ['Deep Work aur shutdown','Cal Newport','Bina rukawat ke gehra kaam hi asli progress laata hai. Din ke ant mein kal ka plan likh ke dimaag ko chhutti do.','Focus blocks aur Shaam ka review'],
+ ['Pomodoro','Francesco Cirillo','25 minute kaam, 5 minute aaram. Chhote blocks shuru karna aasaan banate hain aur thakaan ko door rakhte hain.','Focus ke presets'],
+ ['5 second rule','Mel Robbins','Kaam ka khayal aate hi 5-4-3-2-1 gino aur hil jao, isse pehle ki dimaag bahane dhoondhe.','Jab Start dabana bhaari lage'],
+ ['Temptation bundling','Katy Milkman, How to Change','Jo cheez pasand hai (khaas chai, playlist) use sirf mushkil kaam ke saath rakho. Kaam ka swaad badal jaata hai.','SOS mein "Bahut boring"'],
+ ['Growth mindset','Carol Dweck, Mindset','"Mujhe ye nahi aata" ki jagah "abhi tak nahi aata". Kaabiliyat mehnat se badhti hai, ye maanna hi mehnat ko aasaan karta hai.','SOS mein "Mujhse nahi hoga"'],
+ ['Nishkaam karm','Bhagavad Gita, adhyay 2 aur 6','Karm pe adhikaar hai, phal pe nahi. Result ki chinta chhod ke aaj ke kaam mein poora lagna hi exam ka sabse achha mann hai.','Affirmations aur sootra']
+];
+
+/* ---------- state ---------- */
+let D=ls.get(K)||{};
+D.days=D.days||{};D.rules=D.rules||[];
+const newDay=()=>({energy:0,mits:[{t:'',s:'',d:false},{t:'',s:'',d:false},{t:'',s:'',d:false}],frog:0,ifs:[],woop:{w:'',o:'',ob:'',p:''},aff:-1,started:'',focus:[],parked:[],urge:{r:0,g:0},sos:[],eve:null});
+const day=(k)=>{k=k||today();if(!D.days[k])D.days[k]=newDay();return D.days[k]};
+const save=()=>ls.set(K,D);
+const P=()=>D.profile||{name:'',age:'21-25',role:'dropper',place:'home',money:'tight',exam:'medpg',lang:'hl',mode:'woop',examDate:'',sleep:'23:00',dist:['phone','reels','start']};
+const L=o=>o[P().lang]||o.hl;
+const optName=(g,k)=>((OPT[g].find(o=>o[0]===k))||['',''])[1];
+
+/* ---------- toast ---------- */
+let undoFn=null,tt=null;
+function toast(msg,undo){$('#tmsg').textContent=msg;$('#undo').hidden=!undo;undoFn=undo||null;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+$('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')};
+
+/* ---------- header ---------- */
+let noteShift=0;
+function notePool(){const p=P(),tags=['role:'+p.role,'place:'+p.place,'money:'+p.money,'age:'+p.age,'exam:'+p.exam];return{own:NOTES.filter(n=>tags.includes(n.t)),all:NOTES.filter(n=>n.t==='all')}}
+function header(){
+ const p=P(),n=new Date();
+ $('#hdate').textContent=(p.name?'Namaste '+p.name+' · ':'')+WD[n.getDay()]+'vaar, '+n.getDate()+' '+MON[n.getMonth()];
+ const {own,all}=notePool(),i=dayNum()+noteShift,useOwn=own.length&&i%2===0;
+ const list=useOwn?own:all,pick=list[Math.floor(i/2)%list.length];
+ $('#note').textContent=L(pick);
+ $('#notesrc').textContent=useOwn?'Tumhare jaise aspirants ke liye':'Aaj ke liye';
+ const c=$('#count');
+ if(p.examDate){const dd=Math.ceil((new Date(p.examDate+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);c.hidden=dd<0;c.textContent=optName('exam',p.exam)+' mein '+dd+' din'}else c.hidden=true;
+}
+$('#nextnote').onclick=()=>{noteShift++;header()};
+$('#pbtn').onclick=()=>{location.hash='profile'};
+
+/* ---------- views ---------- */
+const V={};
+const view=$('#view');
+function chips(name,list,sel,multi){return '<div class="chips" data-g="'+name+'"'+(multi?' data-multi="1"':'')+'>'+list.map(([k,n])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(multi?sel.includes(k):sel===k)+'">'+esc(n)+'</button>').join('')+'</div>'}
+
+V.profile=()=>{
+ const p=P();
+ return '<h2>'+(D.profile?'Profile':'Shuru karte hain')+'</h2><p class="lead">Ye jaankari sirf tumhare phone mein rehti hai. Isi se roz ke sandesh aur agar-to plan tumhare hisaab se bante hain.</p>'+
+ '<div class="card"><label>Naam (jo tumhe bulaya jaaye)<input id="pf-name" maxlength="30" value="'+esc(p.name)+'" placeholder="jaise: Vivek"></label>'+
+ '<p class="sub"><b>Umar</b></p>'+chips('age',OPT.age,p.age)+
+ '<p class="sub"><b>Tum abhi kya kar rahe ho</b></p>'+chips('role',OPT.role,p.role)+
+ '<p class="sub"><b>Kahan rehkar padhai</b></p>'+chips('place',OPT.place,p.place)+
+ '<p class="sub"><b>Ghar ki aarthik sthiti</b></p>'+chips('money',OPT.money,p.money)+
+ '<p class="sub"><b>Exam</b></p>'+chips('exam',OPT.exam,p.exam)+
+ '<div class="row"><label>Exam ki tareekh (optional)<input id="pf-date" type="date" value="'+esc(p.examDate)+'"></label><label>Sone ka time<input id="pf-sleep" type="time" value="'+esc(p.sleep)+'"></label></div></div>'+
+ '<div class="card"><p class="sub"><b>Kya sabse zyada bhatkata hai?</b> (jitne chaho chuno)</p>'+chips('dist',DIST,p.dist,true)+
+ '<p class="sub"><b>Sandesh ki bhasha</b></p>'+chips('lang',OPT.lang,p.lang)+
+ '<p class="sub"><b>Subah ka mindset</b></p>'+chips('mode',OPT.mode,p.mode)+
+ '<p class="hint">WOOP research se nikla hai: sirf achha sochne se mehnat ghat sakti hai, rukawat aur plan jodne se badhti hai. Affirmation wala tareeka bhi har line ko ek kaam se jodta hai.</p></div>'+
+ '<button class="btn acc full" id="pf-save" type="button">'+(D.profile?'Save karo':'Sankalp shuru karo')+'</button>';
+};
+let draft=null;
+function bindProfile(){
+ draft=JSON.parse(JSON.stringify(P()));
+ view.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const name=g.dataset.g,k=b.dataset.k;
+  if(g.dataset.multi){const a=draft[name];const i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);b.setAttribute('aria-pressed',i<0)}
+  else{draft[name]=k;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))}}));
+ $('#pf-save').onclick=()=>{draft.name=$('#pf-name').value.trim();draft.examDate=$('#pf-date').value;draft.sleep=$('#pf-sleep').value||'23:00';const first=!D.profile;D.profile=draft;save();header();toast(first?'Swagat hai. Ab subah ka plan banao.':'Profile save ho gayi');location.hash='aaj'};
+}
+
+/* AAJ */
+V.aaj=()=>{
+ const d=day(),p=P();
+ if(d.started)return planView(d);
+ const en=['Bilkul khaali','Thoda kam','Theek','Achha','Full josh'];
+ const tipE=d.energy?(d.energy<=2?'Energy kam hai, to aaj sirf 2 kaam rakho aur 25 minute ke blocks. Kam karna bhi karna hai.':d.energy>=4?'Josh achha hai. Frog wala kaam 50-90 minute ke gehre block mein karo.':'Normal din. 3 kaam aur 25-50 minute ke blocks.'):'';
+ const pre=(p.dist||[]).filter(k=>IFS[k]).map(k=>IFS[k]),all=pre.concat(D.rules.map(r=>[r.i,r.t]));
+ const chosen=d.ifs.map(x=>x[0]);
+ const woop='<label>Wish: aaj ka ek lakshya<input data-w="w" value="'+esc(d.woop.w)+'" placeholder="jaise: Pathology ke 2 chapter aur unke PYQ"></label><label>Outcome: ho gaya to kaisa lagega?<input data-w="o" value="'+esc(d.woop.o)+'" placeholder="jaise: raat ko halka mann, kal ka darr kam"></label><label>Obstacle: mere andar kya rokega?<input data-w="ob" value="'+esc(d.woop.ob)+'" placeholder="jaise: lunch ke baad phone uthane ki aadat"></label><label>Plan: agar wo hua, to main...<input data-w="p" value="'+esc(d.woop.p)+'" placeholder="jaise: phone almirah mein rakh ke 10 MCQ karunga"></label>';
+ const aff='<div class="chips" id="affs">'+AFF.map((a,i)=>'<button type="button" class="chip" data-a="'+i+'" aria-pressed="'+(d.aff===i)+'">'+esc(L(a))+'</button>').join('')+'</div><p class="hint">Affirmation tabhi kaam karti hai jab uske peeche ek kaam ho. Iska kaam tumhare frog wala kaam hi hai.</p>';
+ return '<h2>Subah ka sankalp</h2><p class="lead">5 chhote step, lagbhag 3 minute. Din ki disha yahin tay hoti hai.</p>'+
+ '<div class="card"><h3><span class="step">1</span>Aaj energy kaisi hai?</h3><div class="chips" id="energy">'+en.map((n,i)=>'<button type="button" class="chip" data-e="'+(i+1)+'" aria-pressed="'+(d.energy===i+1)+'">'+n+'</button>').join('')+'</div>'+(tipE?'<p class="tip">'+tipE+'</p>':'')+'</div>'+
+ '<div class="card"><h3><span class="step">2</span>Aaj ke zaroori kaam</h3><p class="hint">Har kaam ka pehla chhota kadam bhi likho, jo 2 minute mein shuru ho jaaye. Sabse bhaari kaam ko frog chuno, wo sabse pehle hoga.</p>'+
+ d.mits.map((m,i)=>'<div class="mit"><label>Kaam '+(i+1)+(i===2?' (optional)':'')+'<input data-m="'+i+'" data-f="t" value="'+esc(m.t)+'" placeholder="'+['jaise: Pathology, Neoplasia chapter','jaise: 50 PYQ Pharmacology','jaise: kal ka revision'][i]+'"></label><label>Pehla 2-minute kadam<input data-m="'+i+'" data-f="s" value="'+esc(m.s)+'" placeholder="jaise: kitaab khol ke pehla page padhna"></label><label class="frog"><input type="radio" name="frog" data-frog="'+i+'"'+(d.frog===i?' checked':'')+'> Ye mera frog hai (pehle karunga)</label></div>').join('')+'</div>'+
+ '<div class="card"><h3><span class="step">3</span>Agar-to plan</h3><p class="hint">Jo tumhe bhatkata hai, uska jawab pehle se tay. Research ke hisaab se ye plan irade ko kaam mein badalne ka sabse pakka tareeka hai. 2-3 chuno.</p><div id="ifl">'+
+ all.map(([a,b],i)=>'<label class="ck"><input type="checkbox" data-if="'+i+'"'+(chosen.includes(a)?' checked':'')+'><span>Agar '+esc(a)+', to main '+esc(b)+'.</span></label>').join('')+
+ '</div><details style="margin-top:8px"><summary style="cursor:pointer;min-height:40px;color:var(--mut)">Apna plan jodo</summary><div class="row" style="margin-top:8px"><label>Agar...<input id="ni" placeholder="dost ghoomne bulayein"></label><label>To main...<input id="nt" placeholder="Sunday ka plan bana dunga"></label></div><button class="btn ghost" id="addif" type="button">Jodo</button></details></div>'+
+ '<div class="card"><h3><span class="step">4</span>'+(p.mode==='woop'?'WOOP: sapna aur uska rasta':'Aaj ki affirmation')+'</h3>'+(p.mode==='woop'?woop:aff)+'<button type="button" class="chip" id="swapm" style="margin-top:4px">'+(p.mode==='woop'?'Aaj affirmation chahiye':'Aaj WOOP karna hai')+'</button></div>'+
+ '<div class="card"><h3><span class="step">5</span>Shuru karo</h3><p class="hint">Plan ho gaya. Ab sabse zaroori baat: frog ka pehla 2-minute kadam abhi.</p><button class="btn acc full" id="go" type="button">Din shuru karo</button></div>'+
+ quoteCard();
+};
+function quoteCard(){const q=QUOTES[dayNum()%QUOTES.length];return '<div class="card"><h3>Aaj ka sootra</h3><p class="quote">'+esc(q[0])+'</p><small>'+esc(q[1])+'</small></div>'}
+function planView(d){
+ const p=P(),mits=d.mits.map((m,i)=>[m,i]).filter(([m])=>m.t.trim());
+ const order=mits.sort((a,b)=>(b[1]===d.frog)-(a[1]===d.frog));
+ const done=mits.filter(([m])=>m.d).length;
+ return '<h2>Aaj ka plan</h2><p class="lead">Din shuru hua '+esc(d.started)+' baje. '+done+' / '+mits.length+' kaam poore.</p>'+
+ '<div class="card"><h3>Kaam</h3>'+(order.length?order.map(([m,i])=>'<div class="ck" style="justify-content:space-between;align-items:center"><label style="display:flex;gap:10px;margin:0;color:var(--ink);font-size:16px;flex:1;cursor:pointer"><input type="checkbox" data-done="'+i+'"'+(m.d?' checked':'')+' style="width:22px;height:22px;min-height:0;margin-top:3px;flex:none"><span class="'+(m.d?'done':'')+'">'+esc(m.t)+(i===d.frog?'<span class="badge">frog</span>':'')+(m.s?'<small>Pehla kadam: '+esc(m.s)+'</small>':'')+'</span></label><button class="btn ghost" type="button" data-fx="'+i+'" style="min-height:40px;flex:none">Focus</button></div>').join(''):'<p class="hint">Koi kaam nahi likha. Plan badlo dabake jodo.</p>')+'</div>'+
+ (d.ifs.length?'<div class="card"><h3>Aaj ke agar-to plan</h3>'+d.ifs.map(([a,b])=>'<p style="margin:6px 0">Agar '+esc(a)+', to main <b>'+esc(b)+'</b>.</p>').join('')+'</div>':'')+
+ (d.woop.w?'<div class="card"><h3>WOOP</h3><div class="woopv"><span><b>Wish:</b> '+esc(d.woop.w)+'</span>'+(d.woop.o?'<span><b>Outcome:</b> '+esc(d.woop.o)+'</span>':'')+(d.woop.ob?'<span><b>Obstacle:</b> '+esc(d.woop.ob)+'</span>':'')+(d.woop.p?'<span><b>Plan:</b> '+esc(d.woop.p)+'</span>':'')+'</div></div>':'')+
+ (d.aff>=0?'<div class="card"><h3>Affirmation</h3><p class="quote">'+esc(L(AFF[d.aff]))+'</p></div>':'')+
+ '<div class="btns"><button class="btn acc" type="button" id="tofocus">Focus shuru karo</button><button class="btn ghost" type="button" id="edit">Plan badlo</button></div><div style="height:14px"></div>'+quoteCard();
+}
+function bindAaj(){
+ const d=day();
+ if(d.started){
+  view.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const m=d.mits[+c.dataset.done];m.d=c.checked;save();if(c.checked)toast('Shabaash. Ek kaam kam.');render()});
+  view.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{focusTask=d.mits[+b.dataset.fx].t;location.hash='focus'});
+  $('#tofocus').onclick=()=>{const f=d.mits[d.frog];focusTask=f&&f.t&&!f.d?f.t:'';location.hash='focus'};
+  $('#edit').onclick=()=>{d.started='';save();render()};
+  return;
+ }
+ $('#energy').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;d.energy=+b.dataset.e;save();render()};
+ view.querySelectorAll('[data-m]').forEach(inp=>inp.oninput=()=>{d.mits[+inp.dataset.m][inp.dataset.f]=inp.value;save()});
+ view.querySelectorAll('[data-frog]').forEach(r=>r.onchange=()=>{d.frog=+r.dataset.frog;save()});
+ const p=P(),pre=(p.dist||[]).filter(k=>IFS[k]).map(k=>IFS[k]),all=pre.concat(D.rules.map(r=>[r.i,r.t]));
+ view.querySelectorAll('[data-if]').forEach(c=>c.onchange=()=>{const it=all[+c.dataset.if];d.ifs=d.ifs.filter(x=>x[0]!==it[0]);if(c.checked)d.ifs.push(it);save()});
+ $('#addif').onclick=()=>{const i=$('#ni').value.trim(),t=$('#nt').value.trim();if(!i||!t){toast('Dono khane bharo');return}D.rules.push({i,t});d.ifs.push([i,t]);save();render();toast('Naya plan jud gaya')};
+ view.querySelectorAll('[data-w]').forEach(inp=>inp.oninput=()=>{d.woop[inp.dataset.w]=inp.value;save()});
+ const affs=$('#affs');if(affs)affs.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;d.aff=+b.dataset.a;save();affs.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))};
+ $('#swapm').onclick=()=>{const pr=P();pr.mode=pr.mode==='woop'?'aff':'woop';D.profile=pr;save();render()};
+ $('#go').onclick=()=>{
+  if(!d.mits.some(m=>m.t.trim())){toast('Kam se kam ek kaam likho');return}
+  if(!d.mits[d.frog].t.trim())d.frog=d.mits.findIndex(m=>m.t.trim());
+  const n=new Date();d.started=pad(n.getHours())+':'+pad(n.getMinutes());save();
+  const f=d.mits[d.frog];toast('Din shuru. Ab bas pehla kadam: '+(f.s||f.t));render();window.scrollTo(0,0);
+ };
+}
+
+/* FOCUS */
+let focusTask='',T=ls.get(TK),tick=null;
+const PRE=[[2,0,'2 min starter'],[25,5,'25 / 5'],[50,10,'50 / 10'],[90,20,'90 / 20']];
+let preset=ls.get('sankalp-preset')||1;
+V.focus=()=>{
+ const d=day(),opts=d.mits.filter(m=>m.t.trim()&&!m.d).map(m=>m.t);
+ const tsk=T?T.task:(focusTask||opts[0]||'');
+ const mins=d.focus.reduce((a,f)=>a+f.m,0);
+ return '<h2>Focus</h2><p class="lead">Aaj ab tak '+fmt(mins)+' gehra kaam. Phone door, ek hi kaam.</p>'+
+ '<div class="card"><label>Kis kaam pe?<input id="ftask" list="fl" value="'+esc(tsk)+'" placeholder="kaam ka naam"'+(T?' disabled':'')+'></label><datalist id="fl">'+opts.map(o=>'<option value="'+esc(o)+'">').join('')+'</datalist>'+
+ '<div class="chips" id="pre">'+PRE.map((x,i)=>'<button type="button" class="chip" data-p="'+i+'" aria-pressed="'+(preset===i)+'"'+(T?' disabled':'')+'>'+x[2]+'</button>').join('')+'</div>'+
+ '<div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bgc" cx="60" cy="60" r="54"></circle><circle class="fg" id="arc" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"></circle></svg><div><b id="clock">'+pad(PRE[preset][0])+':00</b><span id="phase">Taiyar</span></div></div>'+
+ '<div class="btns"><button class="btn acc" id="fgo" type="button">Start</button><button class="btn ghost" id="fstop" type="button"'+(T?'':' hidden')+'>Ruk jao</button></div>'+
+ '<button class="btn ghost full" id="drift" type="button" style="margin-top:10px">Dhyan bhatka? Yahan dabao</button>'+
+ '<div id="driftbox" hidden style="margin-top:12px"><p class="tip">Bhatakna normal hai. Jo khinch raha hai use likh do, dimaag use bhool ke kaam pe lautega. Urge ek lehar hai, 1-2 minute mein utarti hai.</p><label>Kya khinch raha hai?<input id="pk" maxlength="80" placeholder="jaise: Rahul ko reply, cricket score"></label><div class="btns"><button class="btn" id="back" type="button">Likh liya, wapas kaam pe</button><button class="btn ghost" id="gave" type="button">Haar gaya, 5 min break</button></div></div></div>'+
+ '<div class="card"><h3>Parking list</h3><p class="hint">Focus ke beech aaye khayal. Break mein ya shaam ko dekhna.</p><ul class="list" id="plist">'+(d.parked.length?d.parked.map((x,i)=>'<li><span>'+esc(x)+'</span><button class="x" type="button" data-pd="'+i+'" aria-label="Hatao">×</button></li>').join(''):'<li><span class="hint">Abhi khaali.</span></li>')+'</ul></div>'+
+ '<div class="card"><h3>Urge ka hisaab aaj</h3><p style="margin:0">Roka: <b>'+d.urge.r+'</b> · Haar gaye: <b>'+d.urge.g+'</b></p><p class="hint">Har baar rokne se agli baar rokna aasaan hota hai.</p></div>';
+};
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function logFocus(m,task){if(m<1)return;const d=day();d.focus.push({m:Math.round(m),t:task,ts:Date.now()});save()}
+function drawTimer(){
+ const ck=$('#clock');if(!ck)return;
+ if(!T){$('#arc').style.strokeDashoffset=0;ck.textContent=pad(PRE[preset][0])+':00';$('#phase').textContent='Taiyar';$('#fgo').textContent='Start';$('#ring').classList.remove('brk');return}
+ const left=T.paused?T.left:Math.max(0,T.endAt-Date.now()),s=Math.ceil(left/1000);
+ ck.textContent=pad(Math.floor(s/60))+':'+pad(s%60);
+ $('#arc').style.strokeDashoffset=339.3*(1-left/(T.total*60000));
+ $('#phase').textContent=T.phase==='break'?'Break: aankhein band, paani, stretch':(T.paused?'Ruka hua':esc(T.task||'Focus'));
+ $('#ring').classList.toggle('brk',T.phase==='break');
+ $('#fgo').textContent=T.paused?'Chalu karo':'Pause';
+ if(!T.paused&&left<=0)finishPhase();
+}
+function finishPhase(){
+ const t=T;beep();
+ if(t.phase==='focus'){logFocus(t.total,t.task);
+  const br=PRE[t.p][1];
+  if(br){T={phase:'break',total:br,endAt:Date.now()+br*60000,task:t.task,p:t.p};ls.set(TK,T);toast(t.total+' minute poore. Ab '+br+' minute ka break.')}
+  else{T=null;ls.del(TK);toast('2 minute ho gaye. Chalu hi rakho? 25 minute ka block lagao.',()=>{preset=1;startTimer(t.task)})}
+ }else{T=null;ls.del(TK);toast('Break khatam. Agla block?')}
+ if(cur==='focus')render();
+}
+function startTimer(task){const p=PRE[preset];T={phase:'focus',total:p[0],endAt:Date.now()+p[0]*60000,task:task||'Focus',p:preset};ls.set(TK,T);if(cur!=='focus')location.hash='focus';else render()}
+function bindFocus(){
+ const pr=$('#pre');pr.onclick=e=>{const b=e.target.closest('[data-p]');if(!b||T)return;preset=+b.dataset.p;ls.set('sankalp-preset',preset);render()};
+ $('#fgo').onclick=()=>{
+  if(!T){startTimer($('#ftask').value.trim());return}
+  if(T.paused){T.endAt=Date.now()+T.left;T.paused=false}else{T.left=Math.max(0,T.endAt-Date.now());T.paused=true}
+  ls.set(TK,T);drawTimer();
+ };
+ $('#fstop').onclick=()=>{if(!T)return;const left=T.paused?T.left:T.endAt-Date.now(),done=T.phase==='focus'?(T.total*60000-left)/60000:0;if(done>=1)logFocus(done,T.task);T=null;ls.del(TK);toast(done>=1?fmt(done)+' ka kaam jud gaya':'Timer band');render()};
+ $('#drift').onclick=()=>{const b=$('#driftbox');b.hidden=!b.hidden;if(!b.hidden)$('#pk').focus()};
+ const park=()=>{const v=$('#pk').value.trim();if(v){day().parked.push(v)}};
+ $('#back').onclick=()=>{park();day().urge.r++;save();toast('Shabaash. Lehar guzar gayi.');render()};
+ $('#gave').onclick=()=>{park();day().urge.g++;save();toast('Koi baat nahi. 5 minute, phir wapas.');render()};
+ $('#plist').onclick=e=>{const b=e.target.closest('[data-pd]');if(!b)return;const d=day(),i=+b.dataset.pd,[x]=d.parked.splice(i,1);save();render();toast('Hata diya',()=>{d.parked.splice(i,0,x);save();render()})};
+ drawTimer();
+}
+
+/* SOS */
+let sosSel=null;
+V.sos=()=>{
+ const s=SOS.find(x=>x.k===sosSel);
+ return '<h2>Atak gaye ho?</h2><p class="lead">Taalna aalas nahi hai, uski koi wajah hoti hai. Wajah chuno, ilaaj usi ka milega.</p>'+
+ '<div class="sosg" id="sosg">'+SOS.map(x=>'<button type="button" class="sosb" data-s="'+x.k+'" aria-pressed="'+(x.k===sosSel)+'"><b>'+esc(x.b)+'</b><span>'+esc(x.s)+'</span></button>').join('')+'</div>'+
+ (s?'<div class="card" style="margin-top:14px" id="fixcard"><h3>'+esc(s.b)+': abhi ye karo</h3><p class="why">'+esc(s.why)+'</p><ol class="fixes">'+s.fix.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ol><div class="btns"><button class="btn acc" type="button" id="two">2 minute ka kaam shuru</button><button class="btn ghost" type="button" id="tobreath">Pehle saans</button></div></div>':'')+
+ '<div class="card" style="margin-top:14px"><h3>1 minute saans (box breathing)</h3><p class="hint">4 second saans lo, 4 roko, 4 chhodo, 4 roko. 4 chakkar.</p><div class="breathe"><div class="orb" id="orb"></div><div class="bt" id="bt" aria-live="polite">Taiyar?</div><button class="btn" type="button" id="bstart">Shuru karo</button></div></div>'+
+ '<div class="crisis"><b>Bahut bhaari lag raha hai?</b><p style="margin:6px 0">Agar tension had se zyada hai, ya khud ko nuksan pahunchane ke khayal aa rahe hain, to akele mat jhelo. Bharat sarkar ki Tele-MANAS helpline muft hai, 24 ghante chalti hai, aur Hindi samet kai bhashaon mein baat hoti hai.</p><p style="margin:0">Call: <a href="tel:14416">14416</a> ya <a href="tel:18008914416">1800-891-4416</a>. Turant khatra ho to <a href="tel:112">112</a>.</p></div>';
+};
+let bTimer=null;
+function breathe(){
+ clearTimeout(bTimer);const orb=$('#orb'),bt=$('#bt');if(!orb)return;
+ const steps=[['Saans lo',true],['Roko',true],['Chhodo',false],['Roko',false]];let i=0;
+ const go=()=>{if(!$('#orb'))return;if(i>=16){bt.textContent='Ho gaya. Ab ek chhota kadam.';orb.classList.remove('big');return}const [t,big]=steps[i%4];bt.textContent=t+' · '+(Math.floor(i/4)+1)+'/4';orb.classList.toggle('big',big);i++;bTimer=setTimeout(go,4000)};go();
+}
+function bindSos(){
+ $('#sosg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sosSel=b.dataset.s;day().sos.push(sosSel);save();render();const f=$('#fixcard');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})};
+ const two=$('#two');if(two)two.onclick=()=>{preset=0;const d=day(),f=d.mits[d.frog];startTimer(f&&f.t&&!f.d?f.t:'Bas shuru')};
+ const tb=$('#tobreath');if(tb)tb.onclick=()=>{$('#orb').scrollIntoView({behavior:'smooth',block:'center'});breathe()};
+ $('#bstart').onclick=breathe;
+}
+
+/* SHAAM */
+V.shaam=()=>{
+ const d=day(),e=d.eve||{wins:'',pull:[],fx:'',first:'',grat:'',done:false},p=P();
+ const mits=d.mits.map((m,i)=>[m,i]).filter(([m])=>m.t.trim());
+ const mins=d.focus.reduce((a,f)=>a+f.m,0);
+ if(e.done)return '<h2>Din band</h2><p class="lead">Aaj '+fmt(mins)+' focus, '+mits.filter(([m])=>m.d).length+' / '+mits.length+' kaam.</p><div class="card"><h3>Aaj ki jeet</h3><p>'+esc(e.wins||'Din pura kiya, ye bhi jeet hai.')+'</p>'+(e.first?'<h3>Kal ka pehla kaam</h3><p>'+esc(e.first)+'</p>':'')+(e.grat?'<h3>Shukriya</h3><p>'+esc(e.grat)+'</p>':'')+'</div><p class="tip">Ab dimaag ko chhutti. '+esc(p.sleep)+' tak so jao, aur 30 minute pehle phone door. Neend mein hi padha hua yaad banta hai.</p><button class="btn ghost full" id="reopen" type="button">Dobara kholo</button>';
+ return '<h2>Shaam ka hisaab</h2><p class="lead">5 minute. Din ko band karo taaki dimaag raat bhar usme atka na rahe (Cal Newport ka shutdown ritual).</p>'+
+ '<div class="card"><h3>Kaam ka hisaab</h3>'+(mits.length?mits.map(([m,i])=>'<label class="ck"><input type="checkbox" data-ed="'+i+'"'+(m.d?' checked':'')+'><span>'+esc(m.t)+'</span></label>').join(''):'<p class="hint">Aaj subah ka plan nahi bana. Koi baat nahi, kal subah Sankalp kholna.</p>')+'<p class="hint">Aaj focus: '+fmt(mins)+'. Urge roke: '+d.urge.r+'.</p></div>'+
+ '<div class="card"><label>Aaj ki ek jeet, chahe chhoti ho<textarea id="ew" placeholder="jaise: frog wala chapter khatam, ya 3 baar phone rok liya">'+esc(e.wins)+'</textarea></label>'+
+ '<p class="sub"><b>Aaj kya kheench raha tha?</b></p>'+chips('pull',DIST,e.pull,true)+'</div>'+
+ '<div class="card"><h3>Khud ko maaf karo</h3><p class="tip">Aaj jo nahi hua, wo hua. Main khud ko maaf karta hoon, kyunki guilt kal ke kaam ko aur bhaari banata hai. Kal ke liye main ek chhota badlav chunta hoon.</p><label>Kal ka ek badlav<input id="efx" value="'+esc(e.fx)+'" placeholder="jaise: phone ko padhai ke waqt dusre kamre mein"></label></div>'+
+ '<div class="card"><label>Kal ka pehla kaam (subah yahi Sankalp mein aa jayega)<input id="ef" value="'+esc(e.first)+'" placeholder="jaise: Neoplasia ke PYQ"></label><label>Aaj kis cheez ke liye shukriya?<input id="eg" value="'+esc(e.grat)+'" placeholder="jaise: maa ne chai bana ke di"></label></div>'+
+ '<button class="btn acc full" id="close" type="button">Din band karo</button>';
+};
+function bindShaam(){
+ const d=day();
+ const re=$('#reopen');if(re){re.onclick=()=>{d.eve.done=false;save();render()};return}
+ const e=d.eve||(d.eve={wins:'',pull:[],fx:'',first:'',grat:'',done:false});
+ view.querySelectorAll('[data-ed]').forEach(c=>c.onchange=()=>{d.mits[+c.dataset.ed].d=c.checked;save()});
+ view.querySelector('[data-g=pull]').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;const k=b.dataset.k,i=e.pull.indexOf(k);i<0?e.pull.push(k):e.pull.splice(i,1);b.setAttribute('aria-pressed',i<0);save()};
+ [['ew','wins'],['efx','fx'],['ef','first'],['eg','grat']].forEach(([id,f])=>$('#'+id).oninput=ev=>{e[f]=ev.target.value;save()});
+ $('#close').onclick=()=>{
+  e.done=true;
+  if(e.first.trim()){const tk=ymd(addDays(new Date(),1)),t=day(tk);if(!t.mits[0].t){t.mits[0].t=e.first.trim();t.frog=0}}
+  save();render();window.scrollTo(0,0);toast('Din band. Achha kiya.');
+ };
+}
+
+/* HISAAB */
+V.hisaab=()=>{
+ const n=new Date(),keys=[...Array(7)].map((_,i)=>ymd(addDays(n,i-6)));
+ const fm=k=>(D.days[k]?D.days[k].focus.reduce((a,f)=>a+f.m,0):0);
+ const vals=keys.map(fm),mx=Math.max(60,...vals);
+ let st=0,c=new Date();if(!(D.days[today()]&&D.days[today()].started))c=addDays(c,-1);
+ while(D.days[ymd(c)]&&D.days[ymd(c)].started){st++;c=addDays(c,-1)}
+ let r=0,g=0;const pull={},sos={};
+ Object.values(D.days).forEach(d=>{r+=d.urge.r;g+=d.urge.g;(d.eve&&d.eve.pull||[]).forEach(k=>pull[k]=(pull[k]||0)+1);(d.sos||[]).forEach(k=>sos[k]=(sos[k]||0)+1)});
+ const bar=(obj,names)=>{const a=Object.entries(obj).sort((x,y)=>y[1]-x[1]).slice(0,6);if(!a.length)return '<p class="hint">Abhi data nahi.</p>';const m=a[0][1];return a.map(([k,v])=>'<div class="hb"><span>'+esc(names(k))+'</span><div><i style="width:'+(v/m*100)+'%"></i></div><b>'+v+'</b></div>').join('')};
+ const topS=Object.entries(sos).sort((x,y)=>y[1]-x[1])[0],ts=topS&&SOS.find(x=>x.k===topS[0]);
+ return '<h2>Hisaab</h2><p class="lead">Tumhara pattern, tumhare data se.</p>'+
+ '<div class="tiles"><div class="tile"><b>'+st+'</b><span>din lagataar subah ka plan</span></div><div class="tile"><b>'+fmt(vals[6])+'</b><span>aaj focus</span></div><div class="tile"><b>'+fmt(vals.reduce((a,b)=>a+b,0))+'</b><span>pichhle 7 din focus</span></div><div class="tile"><b>'+(r+g?Math.round(r/(r+g)*100)+'%':'-')+'</b><span>urge roke ('+r+' / '+(r+g)+')</span></div></div>'+
+ '<div class="card"><h3>Pichhle 7 din ka focus</h3><div class="bars">'+keys.map((k,i)=>'<div class="bar"><small>'+(vals[i]?fmt(vals[i]):'')+'</small><div class="trk"><i style="height:'+(vals[i]/mx*100)+'%"></i></div><em>'+(i===6?'Aaj':WD[addDays(n,i-6).getDay()].slice(0,3))+'</em></div>').join('')+'</div></div>'+
+ (ts?'<div class="card"><h3>Sabse badi wajah: '+esc(ts.b)+'</h3><p class="why">'+esc(ts.why)+'</p><p style="margin:6px 0 0">Sabse kaam ka upay: '+esc(ts.fix[0])+'</p></div>':'')+
+ '<div class="card"><h3>Kya sabse zyada kheenchta hai</h3>'+bar(pull,k=>(DIST.find(x=>x[0]===k)||['',k])[1])+'</div>'+
+ '<div class="card"><h3>SOS kitni baar, kis wajah se</h3>'+bar(sos,k=>(SOS.find(x=>x.k===k)||{b:k}).b)+'</div>'+
+ '<div class="card"><h3>Backup</h3><p class="hint">Data sirf isi phone mein hai. Hafte mein ek baar Export karke Drive pe rakh lo.</p><div class="btns"><button class="btn ghost" id="exp" type="button">Export</button><label class="btn ghost" style="display:grid;place-items:center;margin:0;color:var(--ink)">Import<input id="imp" type="file" accept=".json,application/json" hidden></label></div></div>';
+};
+function bindHisaab(){
+ $('#exp').onclick=()=>{try{const b=new Blob([JSON.stringify(D)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sankalp-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Backup file download ho gayi')}catch(e){toast('Download nahi ho paya')}};
+ $('#imp').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x.days!=='object')throw 0;const old=D;D=x;D.rules=D.rules||[];save();header();render();toast('Backup aa gaya',()=>{D=old;save();header();render()})}catch(e){toast('Ye Sankalp ki backup file nahi lagti')}};
+}
+
+/* GYAAN */
+V.gyaan=()=>'<h2>Gyaan</h2><p class="lead">Is app ka har hissa kisi research ya anubhavi lekhak ki seekh pe tika hai. Yahan unka saar, apne shabdon mein.</p>'+
+ '<div class="card">'+LIB.map(([h,w,p,u])=>'<div class="lib"><h4>'+esc(h)+'</h4><div class="who">'+esc(w)+'</div><p>'+esc(p)+'</p><div class="use">App mein: '+esc(u)+'</div></div>').join('')+'</div>'+
+ '<div class="card"><h3>Sootra</h3>'+QUOTES.map(q=>'<p class="quote">'+esc(q[0])+'</p><small>'+esc(q[1])+'</small>').join('')+'</div>'+
+ '<div class="card"><h3>Ek imaandaar baat</h3><p style="margin:0">Upar ke sandesh har aspirant pe kaafi had tak fit baithte hain, isliye apne lagte hain. Unka kaam bas itna hai ki tumhe lage tum akele nahi ho. Asli badlav agar-to plan, frog aur roz ke chhote kadmon se aata hai.</p></div>';
+
+/* ---------- router ---------- */
+const BIND={profile:bindProfile,aaj:bindAaj,focus:bindFocus,sos:bindSos,shaam:bindShaam,hisaab:bindHisaab,gyaan:()=>{}};
+let cur='';
+function render(){
+ let h=location.hash.slice(1);
+ if(!D.profile)h='profile';
+ if(!V[h])h='aaj';
+ if(h!==cur){clearTimeout(bTimer);window.scrollTo(0,0)}
+ cur=h;
+ view.innerHTML=V[h]();BIND[h]();
+ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.t===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',render);
+clearInterval(tick);tick=setInterval(()=>{if(T){if(cur==='focus')drawTimer();else if(!T.paused&&T.endAt<=Date.now())finishPhase()}},500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){header();if(cur==='aaj'||cur==='hisaab')render()}});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+header();render();
+}</script>
+</body>
+</html>
